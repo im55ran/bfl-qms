@@ -19,14 +19,12 @@
 html,body{margin:0;min-height:100%;background:#EEF3FA;color:#12254A;font-family:Calibri,Carlito,BnFont,"Segoe UI",Arial,sans-serif}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #home{min-height:100vh;display:flex;flex-direction:column}
-header{background:#fff;padding:8px 0;box-shadow:0 2px 8px rgba(18,37,74,.12)}
-.hi{display:flex;align-items:center;max-width:1180px;margin:0 auto;padding:0 16px}.sp{flex:1}
-header img{width:64px;height:64px;display:block}
-.gbtn{background:#fff;border:1px solid #C9D3E6;border-radius:18px;color:#12254A;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
+.gbtn{position:absolute;z-index:3;top:12px;right:14px;background:rgba(255,255,255,.93);box-shadow:0 1px 4px rgba(18,37,74,.25);border:1px solid #C9D3E6;border-radius:18px;color:#12254A;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .gbtn:active{background:#EEF3FA}
 main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:16px 16px 24px}
 .hero{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 3px 12px rgba(18,37,74,.15);padding:30px 34px;min-height:192px;display:flex;align-items:center;background:#F3F6FB url(hero.jpg) right center/auto 100% no-repeat}
 .hero .t{position:relative;z-index:2}
+.im{display:none}
 .hero h2{margin:0;font-size:42px;line-height:1.1;color:#12356F;letter-spacing:.5px}
 .hero .s{font-size:22px;margin-top:6px;color:#12254A}
 .hero .l{margin-top:10px;padding-top:8px;border-top:1px solid #C9D3E6;display:inline-block;color:#4B5A78;font-size:17px}
@@ -68,10 +66,10 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
 #gd button.alt{background:#fff;color:#12356F}
 #gd .h{color:#4B5A78;font-size:14px}
 @media(max-width:700px){
- header img{width:52px;height:52px}
- .gbtn{font-size:12px;padding:5px 9px}
+ .gbtn{font-size:12px;padding:5px 9px;top:10px;right:10px}
  .hero{padding:20px 18px;min-height:150px}.hero h2{font-size:27px}.hero .s{font-size:16px}.hero .l{font-size:14px}
- .hero{align-items:flex-start;background:linear-gradient(180deg,#F3F6FB 0,#F3F6FB 46%,rgba(243,246,251,0) 72%),url(hero.jpg) right bottom/auto 68% no-repeat,#F3F6FB;min-height:205px}
+ .hero{display:block;background:#F3F6FB;padding:12px 16px 0;min-height:0}.hero .t{padding-top:30px}
+ .im{display:block;height:96px;margin:12px -16px 0;background:url(hero.jpg) right center/cover no-repeat}
  .hero h2{font-size:24px}.hero .s{font-size:15px}.hero .l{font-size:13px}
  .apps{grid-template-columns:repeat(2,1fr);gap:10px}
  .app{flex-wrap:wrap;padding:10px;min-height:0}
@@ -85,14 +83,11 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
 </head>
 <body>
 <div id="home">
-  <header><div class="hi">
-    <img src="icon-192.png" alt="BFL QMS">
-    <span class="sp"></span>
-    <button class="gbtn" id="gbtn" type="button">&#9432; Security Guide</button>
-  </div></header>
-  <main>
+    <main>
     <section class="hero">
+      <button class="gbtn" id="gbtn" type="button">&#9432; Security Guide</button>
       <div class="t"><h2>BFL QMS PORTAL</h2><div class="s">One Platform &#9642; All Quality Processes</div><div class="l">Better Quality, Brighter Future</div></div>
+      <div class="im"></div>
     </section>
     <section class="card">
       <div class="sh"><b><i></i>Quality Processes</b><span>Select a Process to Continue&hellip; &raquo;</span></div>
@@ -114,7 +109,7 @@ var GD={bn:{t:'নির্দেশনা ও নিরাপত্তা',s:'�
   c:'Contact: QMS Department, Brothers Fashion Limited',ag:'I have read, understood and agree to follow these guidelines.',ok:'You agreed on:',cl:'Close',go:'I agree, continue',lo:'Logout'}};
 // Add a new process app here: one entry (name, note, theme class, /exec link). Themes: final fabric cutting trims sewing finishing audit dash
 var APPS = [
-  { id: "final", theme: "final", name: "Final Inspection Process", note: "Inline, Pre-Final & Final Inspection",
+  { id: "final", theme: "final", name: "Garments Inspection Process", note: "Inline, Pre-Final & Final Inspection",
     icon: '<svg viewBox="0 0 64 64"><rect x="12" y="10" width="38" height="48" rx="5" fill="#C98A4B"/><rect x="16" y="16" width="30" height="38" rx="2" fill="#fff"/><rect x="24" y="6" width="14" height="9" rx="3" fill="#6B6F7A"/><path d="M20 26l3 3 5-6M20 38l3 3 5-6" stroke="#2E9E58" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27h10M32 39h10" stroke="#9AA3B5" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="10" fill="#F0B13A"/><path d="M43 46l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     url: "https://script.google.com/macros/s/AKfycbybqA4OUaDXs1HFIzIQIwVlhxpnHpZJgEwoCN7XM9yxHM7D81fQATWo1sdq7Z45DD_p/exec" }
 ];
