@@ -19,20 +19,17 @@
 html,body{margin:0;min-height:100%;background:#EEF3FA;color:#12254A;font-family:Calibri,Carlito,BnFont,"Segoe UI",Arial,sans-serif}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
 #home{min-height:100vh;display:flex;flex-direction:column}
-header{display:flex;align-items:center;gap:12px;background:#fff;padding:10px 20px;box-shadow:0 2px 8px rgba(18,37,74,.12)}
-header img{width:52px;height:52px;display:block}
-header h1{margin:0;font-size:22px;letter-spacing:.3px;flex:1;color:#12254A}
+header{background:#fff;padding:8px 0;box-shadow:0 2px 8px rgba(18,37,74,.12)}
+.hi{display:flex;align-items:center;max-width:1180px;margin:0 auto;padding:0 16px}.sp{flex:1}
+header img{width:64px;height:64px;display:block}
 .gbtn{background:#fff;border:1px solid #C9D3E6;border-radius:18px;color:#12254A;font:inherit;font-size:14px;font-weight:700;padding:6px 12px;cursor:pointer;white-space:nowrap}
 .gbtn:active{background:#EEF3FA}
 main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:16px 16px 24px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(100deg,#fff 0%,#F3F7FD 45%,#C7D8F0 70%,#1F4E9C 100%);border-radius:16px;box-shadow:0 3px 12px rgba(18,37,74,.15);padding:30px 34px;min-height:150px}
-.hero:before{content:"";position:absolute;right:-40px;top:-30px;bottom:-30px;width:46%;background:repeating-linear-gradient(115deg,rgba(255,255,255,.0) 0 22px,rgba(255,255,255,.16) 22px 26px);}
-.hero:after{content:"";position:absolute;left:52%;right:0;bottom:0;height:34%;background:linear-gradient(170deg,transparent 40%,rgba(224,170,60,.85) 41%,rgba(224,170,60,.85) 46%,rgba(14,50,110,.9) 47%)}
+.hero{position:relative;overflow:hidden;border-radius:16px;box-shadow:0 3px 12px rgba(18,37,74,.15);padding:30px 34px;min-height:192px;display:flex;align-items:center;background:#F3F6FB url(hero.jpg) right center/auto 100% no-repeat}
 .hero .t{position:relative;z-index:2}
-.hero h2{margin:0;font-size:38px;line-height:1.1;color:#12356F;letter-spacing:.5px}
-.hero .s{font-size:20px;margin-top:6px;color:#12254A}
+.hero h2{margin:0;font-size:42px;line-height:1.1;color:#12356F;letter-spacing:.5px}
+.hero .s{font-size:22px;margin-top:6px;color:#12254A}
 .hero .l{margin-top:10px;padding-top:8px;border-top:1px solid #C9D3E6;display:inline-block;color:#4B5A78;font-size:17px}
-.seal{position:absolute;z-index:2;right:34px;top:50%;margin-top:-62px;width:124px;height:124px}
 .card{margin-top:16px;background:#fff;border-radius:16px;box-shadow:0 3px 12px rgba(18,37,74,.12);padding:16px}
 .sh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 4px 14px;flex-wrap:wrap}
 .sh b{font-size:21px;display:flex;align-items:center;gap:8px}
@@ -40,12 +37,12 @@ main{flex:1;width:100%;max-width:1180px;margin:0 auto;padding:16px 16px 24px}
  linear-gradient(#2F6FC4,#2F6FC4) 0 0/8px 8px no-repeat,linear-gradient(#2F6FC4,#2F6FC4) 100% 0/8px 8px no-repeat,
  linear-gradient(#2F6FC4,#2F6FC4) 0 100%/8px 8px no-repeat,linear-gradient(#2F6FC4,#2F6FC4) 100% 100%/8px 8px no-repeat}
 .sh span{color:#4B5A78;font-size:16px}
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.app{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid;border-radius:14px;padding:14px;font:inherit;color:#12254A;cursor:pointer;min-height:104px}
-.app .ic{flex:0 0 62px;width:62px;height:62px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.app{display:flex;align-items:center;gap:12px;text-align:left;width:100%;border:2px solid;border-radius:14px;padding:14px;font:inherit;color:#12254A;cursor:pointer;min-height:120px}
+.app .ic{flex:0 0 76px;width:76px;height:76px}
 .app .tx{flex:1;min-width:0}
-.app b{display:block;font-size:18px;line-height:1.2}
-.app small{display:block;margin-top:4px;font-size:14px;color:#3E4C69;line-height:1.3}
+.app b{display:block;font-size:20px;line-height:1.2}
+.app small{display:block;margin-top:4px;font-size:15px;color:#3E4C69;line-height:1.3}
 .app .go{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:700}
 .app:active{transform:scale(.985)}
 .th-final{background:linear-gradient(135deg,#FFF6E4,#FFEBC7);border-color:#EBB760}.th-final .go{background:#E39A2B}
@@ -71,11 +68,11 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
 #gd button.alt{background:#fff;color:#12356F}
 #gd .h{color:#4B5A78;font-size:14px}
 @media(max-width:700px){
- header{padding:10px 14px}header img{width:46px;height:46px}header h1{font-size:16px}
+ header img{width:52px;height:52px}
  .gbtn{font-size:12px;padding:5px 9px}
- .hero{padding:20px 18px;min-height:130px}.hero h2{font-size:27px}.hero .s{font-size:16px}.hero .l{font-size:14px}
- .seal{width:70px;height:70px;margin-top:-35px;right:14px;top:auto;bottom:12px;margin-top:0}
- .hero:before{width:60%}
+ .hero{padding:20px 18px;min-height:150px}.hero h2{font-size:27px}.hero .s{font-size:16px}.hero .l{font-size:14px}
+ .hero{align-items:flex-start;background:linear-gradient(180deg,#F3F6FB 0,#F3F6FB 46%,rgba(243,246,251,0) 72%),url(hero.jpg) right bottom/auto 68% no-repeat,#F3F6FB;min-height:205px}
+ .hero h2{font-size:24px}.hero .s{font-size:15px}.hero .l{font-size:13px}
  .apps{grid-template-columns:repeat(2,1fr);gap:10px}
  .app{flex-wrap:wrap;padding:10px;min-height:0}
  .app .ic{width:44px;height:44px;flex-basis:44px}
@@ -88,20 +85,14 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
 </head>
 <body>
 <div id="home">
-  <header>
+  <header><div class="hi">
     <img src="icon-192.png" alt="BFL QMS">
-    <h1>BROTHERS FASHION LIMITED</h1>
+    <span class="sp"></span>
     <button class="gbtn" id="gbtn" type="button">&#9432; Security Guide</button>
-  </header>
+  </div></header>
   <main>
     <section class="hero">
       <div class="t"><h2>BFL QMS PORTAL</h2><div class="s">One Platform &#9642; All Quality Processes</div><div class="l">Better Quality, Brighter Future</div></div>
-      <svg class="seal" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="sg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".6" stop-color="#F0B93A"/><stop offset="1" stop-color="#B9791A"/></radialGradient></defs>
-        <circle cx="60" cy="60" r="58" fill="url(#sg)" stroke="#C98A22" stroke-width="2"/><circle cx="60" cy="60" r="46" fill="none" stroke="#fff6d6" stroke-width="2"/>
-        <path d="M42 40l6 8 12-14 12 14 6-8-3 16H45z" fill="#12356F"/>
-        <text x="60" y="72" text-anchor="middle" font-family="Arial" font-weight="700" font-size="13" fill="#12356F">QUALITY</text>
-        <text x="60" y="88" text-anchor="middle" font-family="Arial" font-weight="700" font-size="15" fill="#12356F">FIRST</text>
-        <text x="60" y="101" text-anchor="middle" font-family="Arial" font-size="9" fill="#12356F">&#9733; &#9733; &#9733;</text></svg>
     </section>
     <section class="card">
       <div class="sh"><b><i></i>Quality Processes</b><span>Select a Process to Continue&hellip; &raquo;</span></div>
