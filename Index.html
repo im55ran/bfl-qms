@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BFL QMS</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0E1222">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="BFL QMS">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0E1222;color:#fff;font-family:Calibri,Carlito,"Segoe UI",Arial,sans-serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#home{min-height:100%;display:flex;flex-direction:column;align-items:center;padding:28px 16px 18px}
+#home img{width:112px;height:112px}
+h1{margin:14px 0 2px;font-size:28px;letter-spacing:.5px}
+.sub{color:#FF9A4A;font-weight:700;letter-spacing:3px;font-size:13px;text-transform:uppercase}
+.org{color:#9AA3BD;font-size:14px;margin:6px 0 26px}
+.apps{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px}
+.app{display:block;width:100%;text-align:left;background:linear-gradient(180deg,#2A3350,#151B30);border:1px solid #3A4466;border-radius:14px;padding:16px 18px;color:#fff;font:inherit;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.app b{display:block;font-size:20px}
+.app span{color:#9AA3BD;font-size:14px}
+.app:active{border-color:#FF9A4A}
+.app::after{content:"";display:block;height:3px;margin-top:10px;border-radius:2px;background:linear-gradient(90deg,#D63C18,#FFA037,#D63C18)}
+.sp{flex:1}
+footer{color:#6F7894;font-size:12px;text-align:center;margin-top:30px;line-height:1.6}
+#bar{display:none;height:40px;align-items:center;background:#151B30;border-bottom:2px solid #D63C18}
+#bar button{background:none;border:0;color:#FFA037;font:inherit;font-weight:700;font-size:15px;padding:0 14px;height:100%;cursor:pointer}
+#bar span{color:#9AA3BD;font-size:14px}
+#fr{display:none;width:100%;height:calc(100% - 40px);border:0;background:#fff}
+body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:block}
+#msg{padding:24px;line-height:1.6}
+</style>
+</head>
+<body>
+<div id="home">
+  <img src="icon-192.png" alt="BFL QMS">
+  <h1>BFL QMS</h1>
+  <div class="sub">Quality Portal</div>
+  <div class="org">Brothers Fashion Limited</div>
+  <div class="apps" id="apps"></div>
+  <div class="sp"></div>
+  <footer>Developed &amp; maintained by BFL QMS Team<br>&copy; Brothers Fashion Limited</footer>
+</div>
+<div id="bar"><button id="back">&#8249; All apps</button><span id="ttl"></span></div>
+<iframe id="fr" title="App" allow="clipboard-write"></iframe>
+<script>
+// Add a new department app here: one line with a name, a short note and its /exec link.
+var APPS = [
+  { id: "final", name: "Final Inspection", note: "Inline, Pre-Final and Final inspection reports",
+    url: "https://script.google.com/macros/s/AKfycbybqA4OUaDXs1HFIzIQIwVlhxpnHpZJgEwoCN7XM9yxHM7D81fQATWo1sdq7Z45DD_p/exec" }
+];
+(function () {
+  var box = document.getElementById('apps'), fr = document.getElementById('fr');
+  APPS.forEach(function (a) {
+    var b = document.createElement('button'); b.className = 'app'; b.type = 'button';
+    b.innerHTML = '<b></b><span></span>'; b.firstChild.textContent = a.name; b.lastChild.textContent = a.note;
+    b.onclick = function () { openApp(a.id); }; box.appendChild(b);
+  });
+  function openApp(id) {
+    var a = APPS.filter(function (x) { return x.id === id; })[0];
+    if (!a || a.url.indexOf('https://script.google.com/') !== 0) return;
+    document.getElementById('ttl').textContent = a.name;
+    if (fr.getAttribute('data-id') !== id) { fr.src = a.url; fr.setAttribute('data-id', id); }
+    document.body.className = 'run'; try { history.replaceState(null, '', '#' + id); } catch (e) {}
+  }
+  function home() { document.body.className = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  document.getElementById('back').onclick = home;
+  if (location.hash.length > 1) openApp(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
