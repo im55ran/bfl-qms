@@ -145,6 +145,18 @@ var APPS = [
     d.scrollTop = 0;
   }
   document.getElementById('gbtn').onclick = guide;
+  // The app (inside the frame) asks this page to keep its "signed in" pass. This address never changes, so a new Apps Script version cannot lose it.
+  window.addEventListener('message', function (e) {
+    var d = e.data;
+    if (!d || d.bfl !== 1 || !/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/.test(e.origin)) return;
+    var k = 'bfl_dtok_' + String(d.app || 'a').slice(0, 20), v = null;
+    try {
+      if (d.op === 'set' && typeof d.v === 'string' && d.v.length < 600) localStorage.setItem(k, d.v);
+      else if (d.op === 'del') localStorage.removeItem(k);
+      else if (d.op === 'get') v = localStorage.getItem(k);
+    } catch (x) {}
+    if (d.op === 'get') { try { e.source.postMessage({ bfl: 1, op: 'val', v: v }, e.origin); } catch (x) {} }
+  });
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   if (location.hash.length > 1) openApp(location.hash.slice(1));
 })();
