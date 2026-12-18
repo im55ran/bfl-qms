@@ -109,9 +109,12 @@ var GD={bn:{t:'নির্দেশনা ও নিরাপত্তা',s:'�
   c:'Contact: QMS Department, Brothers Fashion Limited',ag:'I have read, understood and agree to follow these guidelines.',ok:'You agreed on:',cl:'Close',go:'I agree, continue',lo:'Logout'}};
 // Add a new process app here: one entry (name, note, theme class, /exec link). Themes: final fabric cutting trims sewing finishing audit dash
 var APPS = [
-  { id: "final", theme: "final", name: "Garments Inspection Process", note: "Inline, Pre-Final & Final Inspection",
+  { id: "final", theme: "final", name: "Factory GPQ & Buyer Inspection Flow", note: "Inline, Pre-Final & Final Inspection",
     icon: '<svg viewBox="0 0 64 64"><rect x="12" y="10" width="38" height="48" rx="5" fill="#C98A4B"/><rect x="16" y="16" width="30" height="38" rx="2" fill="#fff"/><rect x="24" y="6" width="14" height="9" rx="3" fill="#6B6F7A"/><path d="M20 26l3 3 5-6M20 38l3 3 5-6" stroke="#2E9E58" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 27h10M32 39h10" stroke="#9AA3B5" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="10" fill="#F0B13A"/><path d="M43 46l4 4 7-8" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    url: "https://script.google.com/macros/s/AKfycbybqA4OUaDXs1HFIzIQIwVlhxpnHpZJgEwoCN7XM9yxHM7D81fQATWo1sdq7Z45DD_p/exec" }
+    url: "https://script.google.com/macros/s/AKfycbybqA4OUaDXs1HFIzIQIwVlhxpnHpZJgEwoCN7XM9yxHM7D81fQATWo1sdq7Z45DD_p/exec" },
+  { id: "meas", theme: "sewing", name: "Measurement Inspection", note: "Pattern Spec & Measurement Control",
+    icon: '<svg viewBox="0 0 64 64"><rect x="6" y="22" width="52" height="20" rx="4" fill="#4C8DD6"/><path d="M14 22v9M22 22v6M30 22v9M38 22v6M46 22v9" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    url: "https://script.google.com/macros/s/AKfycbybqA4OUaDXs1HFIzIQIwVlhxpnHpZJgEwoCN7XM9yxHM7D81fQATWo1sdq7Z45DD_p/exec?mod=meas" }
 ];
 (function () {
   var box = document.getElementById('apps'), fr = document.getElementById('fr');
@@ -145,18 +148,6 @@ var APPS = [
     d.scrollTop = 0;
   }
   document.getElementById('gbtn').onclick = guide;
-  // The app (inside the frame) asks this page to keep its "signed in" pass. This address never changes, so a new Apps Script version cannot lose it.
-  window.addEventListener('message', function (e) {
-    var d = e.data;
-    if (!d || d.bfl !== 1 || !/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|google\.com)$/.test(e.origin)) return;
-    var k = 'bfl_dtok_' + String(d.app || 'a').slice(0, 20), v = null;
-    try {
-      if (d.op === 'set' && typeof d.v === 'string' && d.v.length < 600) localStorage.setItem(k, d.v);
-      else if (d.op === 'del') localStorage.removeItem(k);
-      else if (d.op === 'get') v = localStorage.getItem(k);
-    } catch (x) {}
-    if (d.op === 'get') { try { e.source.postMessage({ bfl: 1, op: 'val', v: v }, e.origin); } catch (x) {} }
-  });
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
   if (location.hash.length > 1) openApp(location.hash.slice(1));
 })();
