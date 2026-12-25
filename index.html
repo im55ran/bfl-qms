@@ -79,7 +79,7 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
  .sh b{font-size:18px}.sh span{font-size:13px}
 }
 @media(max-width:420px){.apps{grid-template-columns:1fr}.app .ic{width:52px;height:52px;flex-basis:52px}.app b{font-size:17px}.app small{font-size:13px}}
-</style>
+#bell{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;background:#B8391B;color:#fff;border:0;border-radius:24px;padding:11px 16px;font:700 14px/1 system-ui,sans-serif;box-shadow:0 3px 12px #0004}#bell[hidden]{display:none}</style>
 </head>
 <body>
 <div id="home">
@@ -97,7 +97,8 @@ body.run #home{display:none}body.run #bar{display:flex}body.run #fr{display:bloc
   <footer>Developed &amp; maintained by BFL QMS Team &nbsp;&bull;&nbsp; &copy; Brothers Fashion Limited</footer>
 </div>
 <div id="bar"><button id="back">&#8249; Home</button><span id="ttl"></span></div>
-<iframe id="fr" title="App" allow="clipboard-write"></iframe>
+<iframe id="fr" title="App" allow="clipboard-write; web-share"></iframe>
+<button id="bell" type="button" hidden>&#128276; Turn on notifications</button>
 <script>
 var GD={bn:{t:'নির্দেশনা ও নিরাপত্তা',s:'নিরাপত্তা নির্দেশনা',i:'ব্রাদার্স ফ্যাশন লিমিটেডের এই অ্যাপ শুধু অফিসের কাজের জন্য। নিরাপদ ব্যবহারের জন্য নিচের নিয়মগুলো মেনে চলা সবার জন্য প্রযোজ্য:',
   r:['শুধু অফিস থেকে দেওয়া লিংক বা আইকন দিয়ে অ্যাপে ঢুকুন। অন্য কেউ পাঠানো লিংক দিয়ে ঢুকবেন না।','আপনার Password গোপন রাখুন, কাউকে বলবেন না। এই Password দিয়ে করা সব কাজ আপনার নামে রেকর্ড হবে।','অ্যাপের লিংক অন্য কাউকে পাঠাবেন না।','এই অ্যাপ কখনো কোনো আর্থিক বা ব্যক্তিগত গোপন তথ্য চায় না, যেমন ব্যাংক অ্যাকাউন্ট, কার্ড নম্বর, bKash, Nagad, Rocket, Upay বা অন্য কোনো মোবাইল ব্যাংকিংয়ের PIN বা OTP, অথবা Google/ইমেইলের পাসওয়ার্ড। এমন কিছু চাওয়া হলে সঙ্গে সঙ্গে বন্ধ করে QMS বিভাগকে জানান।','আপনার ব্যক্তিগত ফোনের নিরাপত্তা (অন্য অ্যাপ, লিংক বা বার্তা) আপনার নিজের দায়িত্ব। অফিসের অ্যাপ ছাড়া অন্য কোনো লিংক বা বার্তা খোলার সময় সতর্ক থাকুন।','সন্দেহজনক কিছু দেখলে QMS বিভাগকে জানান।'],
@@ -131,7 +132,7 @@ var APPS = [
     if (fr.getAttribute('data-id') !== id) { fr.src = a.url; fr.setAttribute('data-id', id); }
     document.body.className = 'run'; try { history.replaceState(null, '', '#' + id); } catch (e) {}
   }
-  function home() { document.body.className = ''; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+  function home() { document.body.className = ''; var bl = document.getElementById('bell'); if (bl) bl.hidden = true; try { history.replaceState(null, '', location.pathname); } catch (e) {} }
   document.getElementById('back').onclick = home;
   // Security Guide (read only; agreement is recorded inside each app at first login)
   var lang = 'bn';
@@ -148,7 +149,49 @@ var APPS = [
     d.scrollTop = 0;
   }
   document.getElementById('gbtn').onclick = guide;
-  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js'); } catch (e) {} }
+  // ---- notifications: this page owns the browser permission, the Firebase key and the icon badge; the app inside the frame only talks to it by messages ----
+  var PUSH = { reg: null, cfg: null, vapid: null, src: null, fb: null, tok: false };
+  var bell = document.getElementById('bell');
+  var canPush = ('serviceWorker' in navigator) && ('Notification' in window) && ('PushManager' in window);
+  function perm() { return canPush ? Notification.permission : 'unsupported'; }
+  function off() { try { return localStorage.getItem('bflpushoff') === '1'; } catch (e) { return false; } }
+  function setOff(v) { try { if (v) localStorage.setItem('bflpushoff', '1'); else localStorage.removeItem('bflpushoff'); } catch (e) {} }
+  function tell(m) { if (!PUSH.src) return; m.bfl = 1; try { PUSH.src.postMessage(m, '*'); } catch (e) {} }
+  function badge(n) { n = parseInt(n, 10) || 0; try { if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {} }
+  function showBell() { bell.hidden = !(canPush && PUSH.cfg && document.body.className === 'run' && (perm() === 'default' || (perm() === 'granted' && (off() || !PUSH.tok)))); }
+  function load(u) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
+  function fbReady() {
+    if (PUSH.fb) return Promise.resolve(PUSH.fb);
+    var v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+    return load(v + 'firebase-app-compat.js').then(function () { return load(v + 'firebase-messaging-compat.js'); }).then(function () {
+      if (!firebase.apps.length) firebase.initializeApp(PUSH.cfg); PUSH.fb = firebase.messaging(); return PUSH.fb; });
+  }
+  function getTok() {
+    if (!canPush || !PUSH.cfg || perm() !== 'granted') return;
+    Promise.all([fbReady(), navigator.serviceWorker.ready]).then(function (r) {
+      return r[0].getToken({ vapidKey: PUSH.vapid, serviceWorkerRegistration: r[1] });
+    }).then(function (t) { if (t) { PUSH.tok = true; setOff(false); tell({ t: 'token', token: t }); } showBell(); }).catch(function () { showBell(); });
+  }
+  function disable() {
+    setOff(true); PUSH.tok = false;
+    if (PUSH.fb) { try { PUSH.fb.deleteToken(); } catch (e) {} }
+    else if (PUSH.cfg && perm() === 'granted') { fbReady().then(function (m) { return m.deleteToken(); }).catch(function () {}); }
+    badge(0); showBell();
+  }
+  bell.onclick = function () {
+    if (perm() === 'granted') { setOff(false); getTok(); return; }
+    Notification.requestPermission().then(function (p) { tell({ t: 'perm', v: p }); if (p === 'granted') { setOff(false); getTok(); } showBell(); });
+  };
+  window.addEventListener('message', function (e) {
+    var m = e.data; if (!m || m.bfl !== 1 || !e.source || e.source === window) return;
+    var w = fr.contentWindow; if (!w || (e.source !== w && e.source.parent !== w)) return;   // only the app inside our own frame
+    PUSH.src = e.source;
+    if (m.t === 'cfg') { PUSH.cfg = m.cfg; PUSH.vapid = m.vapid; badge(m.n); if (perm() === 'granted' && !off()) getTok(); tell({ t: 'perm', v: perm() }); showBell(); }
+    else if (m.t === 'badge') badge(m.n);
+    else if (m.t === 'ask') tell({ t: 'perm', v: perm() });
+    else if (m.t === 'disable') disable();
+  });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').then(function (r) { PUSH.reg = r; }); } catch (e) {} }
   if (location.hash.length > 1) openApp(location.hash.slice(1));
 })();
 </script>
