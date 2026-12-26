@@ -5,7 +5,7 @@ self.addEventListener('fetch', function () {});
 self.addEventListener('push', function (e) {
   var j = {}; try { j = e.data ? e.data.json() : {}; } catch (x) {}
   var d = j.data || j.notification || j, n = parseInt(d.count, 10) || 0;
-  var jobs = [self.registration.showNotification(d.title || 'BFL QMS', { body: d.body || 'Something is waiting for you', icon: 'icon-v3-192.png', badge: 'icon-v3-192.png', tag: 'bfl-wait', renotify: true })];
+  var jobs = [self.registration.showNotification(d.title || 'BFL QMS', { body: d.body || 'Something is waiting for you', icon: 'icon-v3-192.png', badge: 'badge-96.png', tag: 'bfl-wait', renotify: true })];
   try { if (self.navigator && self.navigator.setAppBadge) jobs.push(n > 0 ? self.navigator.setAppBadge(n) : self.navigator.clearAppBadge()); } catch (x) {}
   e.waitUntil(Promise.all(jobs.map(function (p) { return Promise.resolve(p).catch(function () {}); })));
 });
