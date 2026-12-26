@@ -157,7 +157,7 @@ var APPS = [
   function off() { try { return localStorage.getItem('bflpushoff') === '1'; } catch (e) { return false; } }
   function setOff(v) { try { if (v) localStorage.setItem('bflpushoff', '1'); else localStorage.removeItem('bflpushoff'); } catch (e) {} }
   function tell(m) { if (!PUSH.src) return; m.bfl = 1; try { PUSH.src.postMessage(m, '*'); } catch (e) {} }
-  function badge(n) { n = parseInt(n, 10) || 0; try { if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {} }
+  function badge(n) { n = parseInt(n, 10) || 0; try { document.title = (n > 0 ? '(' + n + ') ' : '') + 'BFL QMS'; } catch (e) {} try { if (n > 0 && navigator.setAppBadge) navigator.setAppBadge(n); else if (navigator.clearAppBadge) navigator.clearAppBadge(); } catch (e) {} }
   function showBell() { bell.hidden = !(canPush && PUSH.cfg && document.body.className === 'run' && (perm() === 'default' || (perm() === 'granted' && (off() || !PUSH.tok)))); }
   function load(u) { return new Promise(function (ok, no) { var s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
   function fbReady() {
@@ -193,6 +193,7 @@ var APPS = [
     else if (m.t === 'ask') tell({ t: 'perm', v: perm() });
     else if (m.t === 'disable') disable();
   });
+  if ('serviceWorker' in navigator) { try { navigator.serviceWorker.addEventListener('message', function (e) { var m = e.data; if (m && typeof m.bflcount === 'number') badge(m.bflcount); }); } catch (e) {} }
   if ('serviceWorker' in navigator) { try { navigator.serviceWorker.register('sw.js').then(function (r) { PUSH.reg = r; }); } catch (e) {} }
   if (location.hash.length > 1) openApp(location.hash.slice(1));
 })();
