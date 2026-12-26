@@ -188,7 +188,7 @@ var APPS = [
     var okSrc = false; try { for (var s = e.source, i = 0; s && i < 6; i++) { if (s === w) { okSrc = true; break; } if (s.parent === s) break; s = s.parent; } } catch (x) {}
     if (!okSrc) return;   // only the app inside our own frame
     PUSH.src = e.source;
-    if (m.t === 'cfg') { PUSH.cfg = m.cfg; PUSH.vapid = m.vapid; badge(m.n); if (perm() === 'granted' && !off()) getTok(); tell({ t: 'perm', v: perm() }); showBell(); }
+    if (m.t === 'cfg') { PUSH.cfg = m.cfg; PUSH.vapid = m.vapid; badge(m.n); if (m.auto && perm() === 'granted') setOff(false); if (perm() === 'granted' && !off()) getTok(); tell({ t: 'perm', v: perm() }); showBell(); }
     else if (m.t === 'badge') badge(m.n);
     else if (m.t === 'ask') tell({ t: 'perm', v: perm() });
     else if (m.t === 'disable') disable();
